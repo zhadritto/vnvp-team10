@@ -1,7 +1,9 @@
 rule Sircam_Strings {
     meta:
-        description = "Detects strings associated with Sircam"
-        attack = "T1027"
+        description = "Detects Sircam executable strings"
+        author = "Zhadyra"
+        attack = "T1005" 
+        false_positives = "Security documentation"
     strings:
         $s1 = "Sircam" nocase
         $s2 = "SirC32.exe" nocase
