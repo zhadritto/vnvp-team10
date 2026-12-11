@@ -1,5 +1,10 @@
 title: Sircam Run Key Persistence
-id: 11111111-1111-1111-1111-111111111111
+id: 8a3f9b2c-4e1d-4b5a-9c8e-1f2d3e4a5b6c
+status: experimental
+description: Detects creation of suspicious Run key (Sircam emulation)
+author: Zhadyra
+references:
+    - https://attack.mitre.org/techniques/T1547/001/
 logsource:
     product: windows
     service: sysmon
@@ -9,5 +14,9 @@ detection:
         TargetObject|contains: '\CurrentVersion\Run\'
         Details|contains: 'notepad.exe'
     condition: selection
+falsepositives:
+    - Legitimate software installers
+level: medium
 tags:
+    - attack.persistence
     - attack.t1547.001
