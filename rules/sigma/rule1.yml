@@ -1,0 +1,13 @@
+title: Sircam Run Key Persistence
+id: 11111111-1111-1111-1111-111111111111
+logsource:
+    product: windows
+    service: sysmon
+detection:
+    selection:
+        EventID: 13
+        TargetObject|contains: '\CurrentVersion\Run\'
+        Details|contains: 'notepad.exe'
+    condition: selection
+tags:
+    - attack.t1547.001
