@@ -20,7 +20,7 @@ Zhadyra Kurmanova
 No live malware was used. All scripts are benign and include cleanup steps.
 
 ## Evidence
-Screenshots of the successful emulation tests are located in the `tests/evidence/` folder:
+Screenshots of the successful emulation tests are located in the `evidence/` folder:
 1. SMTP Sink receiving the stolen document (Kali).
 2. Sysmon Event ID 13 (Registry Persistence).
 3. Sysmon Event ID 3 (SMTP Connection).
