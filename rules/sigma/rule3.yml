@@ -1,0 +1,12 @@
+title: Network Share Write
+id: 33333333-3333-3333-3333-333333333333
+logsource:
+    product: windows
+    service: sysmon
+detection:
+    selection:
+        EventID: 11
+        TargetFilename|startswith: '\\10.165.149.16\'
+    condition: selection
+tags:
+    - attack.t1080
