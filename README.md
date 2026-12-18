@@ -76,7 +76,7 @@ Note: rule1 checks the **file name**, which YARA receives as an external variabl
 |---|---|---|---|
 | Sysmon ID 13 from Run-key emulation | logged | ☐ | `evidence/final/` |
 | Kali sink receives test mail | received | ☐ | `evidence/final/` |
-| Sysmon ID 3 shows powershell.exe → 10.165.149.16:25 | logged | ☐ | `evidence/final/` |
+| Sysmon ID 3 shows powershell.exe → 10.165.149.16:25 | logged | ✅ Source 10.165.149.41 → 10.165.149.16:25 | `evidence/final/sysmon_id3_powershell_smtp25.png` |
 | Share write: Sysmon ID 11 and/or Samba audit log | logged | ☐ | `evidence/final/` |
 | Sigma on `sysmon_attack.evtx` | 3 rules match | ☐ | `evidence/final/` |
 | Sigma on `sysmon_clean.evtx` | no detections | ☐ | `evidence/final/` |
