@@ -1,12 +1,37 @@
-title: Network Share Write
-id: 33333333-3333-3333-3333-333333333333
+title: Executable File Written to the Lab Network Share
+id: 2b4e1b13-1ab8-4a4a-85fd-aab0029ba8e1
+status: experimental
+description: |
+  Detects creation of an executable-named file on the lab SMB share (10.165.149.16).
+  SirCam copied SirC32.exe into \Recycled on writable shares; emulation/emulate_share.ps1
+  reproduces the trace with a harmless text marker named SirC32_TEST_MARKER.exe.
+  Note: requires the LabShareWrite FileCreate rule in lab/sysmonconfig.xml.
+references:
+    - https://attack.mitre.org/techniques/T1080/
+    - https://attack.mitre.org/techniques/T1570/
+    - https://seclists.org/cert/2001/16
+author: Zhadyra Kurmanova
+date: 2026-12-10
+modified: 2026-12-18
+tags:
+    - attack.lateral-movement
+    - attack.t1080
+    - attack.t1570
 logsource:
     product: windows
     service: sysmon
 detection:
     selection:
         EventID: 11
-        TargetFilename|startswith: '\\10.165.149.16\'
+        TargetFilename|contains: '10.165.149.16'
+        TargetFilename|endswith:
+            - '.exe'
+            - '.pif'
+            - '.lnk'
+            - '.com'
+            - '.scr'
     condition: selection
-tags:
-    - attack.t1080
+falsepositives:
+    - Software deployment that copies installers to a share
+    - Users saving legitimate programs to a shared folder
+level: medium

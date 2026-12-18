@@ -1,10 +1,20 @@
-title: Sircam Run Key Persistence
+title: SirCam-like Run Key Persistence (Safe Emulation)
 id: 8a3f9b2c-4e1d-4b5a-9c8e-1f2d3e4a5b6c
 status: experimental
-description: Detects creation of suspicious Run key (Sircam emulation)
-author: Zhadyra
+description: |
+  Detects a Registry value written under a CurrentVersion\Run key that starts notepad.exe.
+  This is the trace left by emulation/emulate_persistence.ps1, which reproduces the
+  SirCam autostart idea (RunServices\Driver32) with a benign program.
 references:
     - https://attack.mitre.org/techniques/T1547/001/
+    - https://seclists.org/cert/2001/16
+author: Zhadyra Kurmanova
+date: 2026-12-10
+modified: 2026-12-18
+tags:
+    - attack.persistence
+    - attack.t1547.001
+    - attack.t1112
 logsource:
     product: windows
     service: sysmon
@@ -15,8 +25,6 @@ detection:
         Details|contains: 'notepad.exe'
     condition: selection
 falsepositives:
-    - Legitimate software installers
+    - Software installers and updaters that add Run values (for example OneDrive)
+    - Administrators adding startup programs on purpose
 level: medium
-tags:
-    - attack.persistence
-    - attack.t1547.001

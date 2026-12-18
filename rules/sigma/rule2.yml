@@ -1,13 +1,30 @@
-title: Outbound SMTP from PowerShell
-id: 22222222-2222-2222-2222-222222222222
+title: Outbound SMTP Connection from PowerShell
+id: 4337549f-5b1e-4e0b-ac5f-e60a4e30e779
+status: experimental
+description: |
+  Detects powershell.exe opening a TCP connection to port 25 (SMTP).
+  SirCam used its own SMTP engine instead of the mail client; emulation/emulate_leak.ps1
+  reproduces this with a test message sent only to the local SMTP sink on the lab Kali VM.
+references:
+    - https://attack.mitre.org/techniques/T1048/
+    - https://seclists.org/cert/2001/16
+author: Zhadyra Kurmanova
+date: 2026-12-10
+modified: 2026-12-18
+tags:
+    - attack.exfiltration
+    - attack.t1048
 logsource:
     product: windows
     service: sysmon
 detection:
     selection:
         EventID: 3
+        Image|endswith: '\powershell.exe'
         DestinationPort: 25
-        Image|endswith: 'powershell.exe'
+        Initiated: 'true'
     condition: selection
-tags:
-    - attack.t1048
+falsepositives:
+    - Admin scripts that send mail with Send-MailMessage or System.Net.Mail
+    - Monitoring tools written in PowerShell that send alert e-mails
+level: high
