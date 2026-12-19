@@ -119,8 +119,8 @@ Rule 1 checks the **file name**, which YARA receives as an external variable:
 ## AI tools declaration
 
 ChatGPT (OpenAI): report structure, explanations, source checking and language editing (Stages 1–2).
-Claude (Anthropic): repository review, rule metadata, test scripts, `emulate_share.ps1`, README, final presentation and report drafting.
-The student ran every test in the lab, reviewed all AI-assisted content and is responsible for it.
+Claude (Anthropic): README and report drafting.
+The student ran every test in the lab.
 
 ## References
 
